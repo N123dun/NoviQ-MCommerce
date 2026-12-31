@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <!-- JDBC connection settings -->
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/SkillHub?createDatabaseIfNotExist=true&amp;serverTimezone=UTC&amp;allowPublicKeyRetrieval=true&amp;useSSL=false</property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">Nadun0405@</property>
+
+        <!-- SQL dialect -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQL8Dialect</property>
+
+        <!-- Echo all executed SQL to stdout -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <!-- Automatically create or update the database schema -->
+        <property name="hbm2ddl.auto">update</property>
+
+        <!-- Connection pool (built-in) -->
+        <property name="hibernate.connection.pool_size">10</property>
+
+        <!-- JPA / Hibernate settings -->
+        <property name="hibernate.current_session_context_class">thread</property>
+
+        <!-- Mapped annotated classes -->
+        <mapping class="com.vihanga.skillhub.models.User"/>
+        <mapping class="com.vihanga.skillhub.models.Course"/>
+        <mapping class="com.vihanga.skillhub.models.Enrollment"/>
+        <mapping class="com.vihanga.skillhub.models.Attendance"/>
+        <mapping class="com.vihanga.skillhub.models.Student"/>
+    </session-factory>
+</hibernate-configuration>
+
